@@ -41,6 +41,14 @@ With one crane and a 28 s cut-off, changing the fixed priority from 123 to 231 g
 
 This model uses point vehicles, immediate transfer to a shared queue and independent cranes. The exercise assumes one known lane closure at a time. Equally weighting those closures does not estimate real closure frequencies. No operational, financial or safety decision should rely on these fictional timings and costs.
 
+## Research record and replay
+
+[Read the research notes](https://walidsharif.com/research/harbour-2050/) · [Technical paper (PDF)](https://walidsharif.com/research/harbour-2050/Intelligence-Before-Infrastructure.pdf) · [Innovation Laboratory](https://walidsharif.com/lab/)
+
+Start with the default closure and one crane. Record the **last tractor arrival**, **start of its lift** and **finish of its lift** separately. The original sequence gives 28, 28 and 32 seconds. With the revised priority the three times are 22, 24 and 28. Six seconds gained on the road save four seconds at the ship.
+
+The technical paper has not undergone external peer review. Independent replication remains open. The [Civilisation 2222 experience](https://huggingface.co/spaces/walidsharif-dev/civilisation-2222) introduces the timing question. Use this repository’s public build and export settings when comparing individual shifts.
+
 ## Project record
 
 A project by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia, developed and tested with assistance from OpenAI Codex. The browser computes results locally. This repository carries the compiled browser edition. Its JavaScript is inspectable. The development repository is private.
