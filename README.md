@@ -27,7 +27,31 @@ Choose **Why?** to compare the plans, or select a lift in the timeline. Use **Pl
 
 **Closure lab** compares 65 possible single lane closures. **Economics** lets you change the illustrative cost of a missed shift, a second crane or a rule that chooses a priority after the closure is known. Use **Export** to inspect one shift or replay it in another browser.
 
-With one crane and a 28 s cut-off, changing the fixed priority from 123 to 231 gains nine on-time outcomes and loses eight. That is one additional on-time outcome overall, with a different result in 17 cases. Trying all six orders after learning which lane is closed meets the deadline in 65 of 65 cases only under the stated timing assumptions. With one second of added dispatch delay, that count falls to zero.
+With one crane, four-second lifts and a 28 s cut-off, changing the fixed priority from 123 to 231 gains nine on-time outcomes and loses eight. That is one additional on-time shift overall, with a different result in 17 cases. The automatic selector tries all six orders after learning which lane is closed. How much time can it spend choosing?
+
+## Reproduce the closure comparison
+
+Open the [simulation](https://walidsharif-dev.github.io/harbour-2050/) and select **Closure lab**. Keep the 28 s cut-off and 4 s lift time, then choose **Export runs**. Save [check_export.py](check_export.py) beside the downloaded CSV. Run it locally with Python 3.9 or later. It uses only the standard library.
+
+```sh
+python3 check_export.py harbour-2050-shifts.csv
+```
+
+The file contains 1,040 runs. Each of 65 closures appears with one and two cranes. For each crane count, six fixed orders and two selector delays give eight cases. Compare the same closure across plans. These are 65 scenarios on a single layout, so the 1,040 rows do not represent independent observations.
+
+| Policy at 28 s, 4 s lifts | Cranes | On time | Late | Incomplete |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed 123 | 1 | 56 | 5 | 4 |
+| Fixed 231 | 1 | 57 | 0 | 8 |
+| Selector, instant | 1 | 65 | 0 | 0 |
+| Selector, 1 s delay | 1 | 0 | 65 | 0 |
+| Selector, 1 s delay | 2 | 65 | 0 | 0 |
+
+**The extra on-time shift comes with a trade-off.** Moving from 123 to 231 eliminates five late finishes but doubles the number of incomplete shifts from four to eight. Treating every missed cut-off as equally costly hides this difference.
+
+The checker takes tractor arrivals as given. It assigns each arriving box to the first free crane, breaks arrival ties by box ID, and recalculates waiting times and the final lift. It checks both automatic choices against the fastest complete fixed order, breaking ties by the lowest order code. It checks the loading calculations only. Route planning and real terminal performance remain unverified by this test.
+
+**Change one assumption.** Keep the cut-off at 28 s, shorten each lift to 3 s and export again. With one crane and a 1 s selector delay, the on-time count rises from 0 to 65. The apparent value of the second crane depends on the service time.
 
 ## What is being measured?
 
