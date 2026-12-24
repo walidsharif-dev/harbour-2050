@@ -75,6 +75,8 @@ The technical paper has not undergone external peer review. Independent replicat
 
 ## Project record
 
+[Walid Sharif’s ORCID record](https://orcid.org/0009-0008-0214-3095) · [Kaggle profile](https://www.kaggle.com/walidsharifdev)
+
 A project by [Walid Sharif](https://walidsharif.com/) in Perth, Western Australia, developed and tested with assistance from OpenAI Codex. The browser computes results locally. This repository carries the compiled browser edition. Its JavaScript is inspectable. The development repository is private.
 
 For the exact version you used, record the repository revision, replay settings, deadline and export date. Third-party notices appear under **About the simulation**.
